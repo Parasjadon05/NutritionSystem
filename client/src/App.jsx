@@ -1,52 +1,45 @@
-import { useState } from "react";
-import { RecommendationForm } from "./components/RecommendationForm";
-import { RecommendationResult } from "./components/RecommendationResult";
+import React, { useEffect, useState } from "react";
+import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
+import Landing from "./pages/Landing";
+import Dashboard from "./pages/Dashboard";
+import ProfileForm from "./pages/ProfileForm";
+import NavBar from "./components/NavBar";
 import "./App.css";
 
-const API_BASE = "/api";
+function AppRouter() {
+  const [user, setUser] = useState(null);
+  const navigate = useNavigate();
 
-export default function App() {
-  const [result, setResult] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-
-  const handleSubmit = async (data) => {
-    setLoading(true);
-    setError(null);
-    setResult(null);
-    try {
-      const res = await fetch(`${API_BASE}/recommend`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.message || "Request failed");
-      setResult(json);
-    } catch (err) {
-      setError(err.message || "Could not get recommendations.");
-    } finally {
-      setLoading(false);
-    }
-  };
+  useEffect(() => {
+    // check auth status
+    fetch("/auth/status", { credentials: "include" })
+      .then((r) => r.json())
+      .then((json) => {
+        if (json.user) {
+          setUser(json.user);
+        } else {
+          setUser(null);
+        }
+      })
+      .catch(() => setUser(null));
+  }, []);
 
   return (
-    <div className="app">
-      <header className="header">
-        <h1>AI Nutrition Recommendation</h1>
-        <p className="tagline">Personalised Indian diet plans — real-time, explainable, web-based</p>
-      </header>
+    <>
+      <NavBar user={user} />
+      <Routes>
+        <Route path="/" element={<Landing user={user} />} />
+        <Route path="/dashboard" element={<Dashboard user={user} />} />
+        <Route path="/profile" element={<ProfileForm user={user} />} />
+      </Routes>
+    </>
+  );
+}
 
-      <main className="main">
-        <RecommendationForm onSubmit={handleSubmit} disabled={loading} />
-        {loading && <div className="loading">Generating your plan…</div>}
-        {error && <div className="error" role="alert">{error}</div>}
-        {result && <RecommendationResult data={result} />}
-      </main>
-
-      <footer className="footer">
-        <span>Indian diet–centric • Explainable AI • Lightweight backend</span>
-      </footer>
-    </div>
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRouter />
+    </BrowserRouter>
   );
 }

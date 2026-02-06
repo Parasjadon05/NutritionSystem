@@ -1,0 +1,40 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: rgba(255,255,255,0.9);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  margin-bottom: 1rem;
+}
+.brand {
+  font-weight: 700;
+  color: var(--teal-900);
+  cursor: pointer;
+}
+.nav-right {
+  display:flex;
+  align-items:center;
+  gap: 0.75rem;
+}
+.nav-cta {
+  padding: 0.5rem 0.85rem;
+  background: var(--teal-700);
+  color: white;
+  border-radius: 10px;
+  text-decoration: none;
+}
+.nav-user {
+  color: var(--stone-600);
+  font-weight: 600;
+}
+.nav-btn {
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
