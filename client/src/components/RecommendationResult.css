@@ -1,0 +1,129 @@
+.recommendation-result {
+  margin-top: 1.5rem;
+}
+
+.bmi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--teal-100);
+  color: var(--teal-900);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.bmi-value {
+  font-size: 1.1rem;
+}
+
+.bmi-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.summary-line {
+  color: var(--stone-600);
+  margin: 0 0 1.5rem;
+  font-size: 1rem;
+}
+
+.meal-plan {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.meal-card {
+  background: var(--white);
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.meal-title {
+  font-size: 1.1rem;
+  color: var(--teal-900);
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--teal-100);
+}
+
+.meal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.meal-item {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.meal-item:last-child {
+  border-bottom: none;
+}
+
+.meal-name {
+  display: block;
+  font-weight: 500;
+  color: var(--stone-800);
+}
+
+.meal-nutrition {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--stone-400);
+  margin-top: 0.2rem;
+}
+
+.explanations {
+  background: var(--amber-100);
+  border: 1px solid var(--amber-400);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+
+.explanations-heading {
+  font-size: 1.25rem;
+  color: var(--stone-800);
+  margin: 0 0 0.35rem;
+}
+
+.explanations-intro {
+  font-size: 0.9rem;
+  color: var(--stone-600);
+  margin: 0 0 1.25rem;
+}
+
+.explanations-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.explanation-item {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(251, 191, 36, 0.4);
+}
+
+.explanation-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.explanation-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--teal-900);
+  margin: 0 0 0.35rem;
+}
+
+.explanation-text {
+  font-size: 0.9rem;
+  color: var(--stone-600);
+  margin: 0;
+  line-height: 1.5;
+}
